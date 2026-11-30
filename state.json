@@ -1,5 +1,16 @@
 {
  "items": {
+  "https://iconnectstore.gr/pok%C3%A9mon-tcg-30th-celebration-anniversary-greninja-ex-tin-25794": {
+   "alerted": false,
+   "first_seen": 1796078093,
+   "last_seen": 1795996800,
+   "missing": 0,
+   "name": "Pokémon TCG : 30th Celebration Anniversary Greninja Ex Tin",
+   "price": 49.9,
+   "shop": "iConnect",
+   "src": "iConnect",
+   "status": "in_stock"
+  },
   "https://iconnectstore.gr/pok%C3%A9mon-tcg-30th-celebration-anniversary-mini-tin-various-artworks-25756": {
    "alerted": false,
    "first_seen": 1795039008,
@@ -667,10 +678,10 @@
   "https://www.bestprice.gr/to/226626964/pokemon-tcg-30th-celebration-mini-tin.html?qo=30th+celebration&from=cat": {
    "alerted": false,
    "first_seen": 1795206282,
-   "last_seen": 1795737600,
-   "missing": 2,
+   "last_seen": 1795996800,
+   "missing": 0,
    "name": "Pokemon TCG 30th Celebration Mini Tin",
-   "price": 36.99,
+   "price": 29.99,
    "shop": "Game Explorers (via BestPrice)",
    "src": "BestPrice",
    "status": "in_stock"
@@ -943,7 +954,7 @@
    "alerted_price": 25.99,
    "first_seen": 1794609475,
    "last_seen": 1795996800,
-   "missing": 0,
+   "missing": 1,
    "name": "Pokemon TCG 30th Celebration Mini Tin POK146273 (1 τεμάχιο - τυχαία επιλογή)",
    "price": 25.99,
    "shop": "Gamescom (via BestPrice)",
@@ -965,7 +976,7 @@
    "alerted": false,
    "first_seen": 1794652533,
    "last_seen": 1795996800,
-   "missing": 0,
+   "missing": 1,
    "name": "Pokemon TCG 30th Celebration Mini Tin POK146273 (1 τεμάχιο - τυχαία επιλογή)",
    "price": 28.59,
    "shop": "CosmoMarket (via BestPrice)",
@@ -1836,7 +1847,7 @@
    "alerted_price": 79.99,
    "first_seen": 1794250175,
    "last_seen": 1795996800,
-   "missing": 0,
+   "missing": 1,
    "name": "ΚΑΡΤΕΣ - POKEMON TCG 30TH CELEBRATION DITTO PREMIUM COLLECTION (POK104691)",
    "price": 79.99,
    "shop": "Toysworld (via BestPrice)",
@@ -1901,8 +1912,8 @@
   "https://www.bestprice.gr/to/230088932/pokemon-tcg-30th-celebration-ditto-premium-collection-pok147423.html?seq=60&qo=30th+celebration&from=cat": {
    "alerted": false,
    "first_seen": 1794352942,
-   "last_seen": 1795910400,
-   "missing": 2,
+   "last_seen": 1795996800,
+   "missing": 0,
    "name": "Pokemon TCG 30th Celebration Ditto Premium Collection POK147423",
    "price": 89.99,
    "shop": "Gamescom (via BestPrice)",
@@ -1912,10 +1923,10 @@
   "https://www.bestprice.gr/to/230088933/pokemon-tcg-30th-celebration-ultra-premium-collection-pok144903.html?seq=60&qo=30th+celebration&from=cat": {
    "alerted": false,
    "first_seen": 1794352942,
-   "last_seen": 1795737600,
-   "missing": 2,
+   "last_seen": 1795996800,
+   "missing": 0,
    "name": "Pokemon TCG 30th Celebration Ultra Premium Collection POK144903 (1 τεμάχιο - τυχαία επιλογή)",
-   "price": 419.99,
+   "price": 449.99,
    "shop": "Gamescom (via BestPrice)",
    "src": "BestPrice",
    "status": "in_stock"
@@ -1934,8 +1945,8 @@
   "https://www.bestprice.gr/to/230126603/pokemon-tcg-30th-celebration-ditto-premium-collection-pok147423.html?seq=60&qo=30th+celebration&from=cat": {
    "alerted": false,
    "first_seen": 1794434281,
-   "last_seen": 1795824000,
-   "missing": 2,
+   "last_seen": 1795996800,
+   "missing": 0,
    "name": "Pokemon TCG 30th Celebration Ditto Premium Collection POK147423",
    "price": 109.99,
    "shop": "CosmoMarket (via BestPrice)",
@@ -2076,6 +2087,17 @@
    "src": "BestPrice",
    "status": "in_stock"
   },
+  "https://www.bestprice.gr/to/230701530/pokemon-tcg-30th-celebration-ultra-premium-collection-pok144903.html?seq=60&qo=30th+celebration&from=cat": {
+   "alerted": false,
+   "first_seen": 1796078093,
+   "last_seen": 1795996800,
+   "missing": 0,
+   "name": "Pokemon TCG 30th Celebration Ultra Premium Collection POK144903 (1 τεμάχιο - τυχαία επιλογή)",
+   "price": 461.99,
+   "shop": "CosmoMarket (via BestPrice)",
+   "src": "BestPrice",
+   "status": "in_stock"
+  },
   "https://www.bestprice.gr/to/230783442/pokemon-tcg-30th-celebration-figure-collection-mew.html?seq=60&qo=30th+celebration&from=cat": {
    "alerted": false,
    "first_seen": 1794954239,
@@ -2102,7 +2124,7 @@
    "alerted": false,
    "first_seen": 1795093592,
    "last_seen": 1795996800,
-   "missing": 1,
+   "missing": 2,
    "name": "Pokemon TCG 30th Celebration Figure Collection - Mew (English)",
    "price": 79.9,
    "shop": "Ggalaxy (via BestPrice)",
@@ -2115,7 +2137,7 @@
    "last_seen": 1795996800,
    "missing": 0,
    "name": "Pokemon TCG 30th Celebration Figure Collection Mewtwo / Mew",
-   "price": 84.99,
+   "price": 74.99,
    "shop": "Game Explorers (via BestPrice)",
    "src": "BestPrice",
    "status": "in_stock"
@@ -2126,7 +2148,7 @@
    "last_seen": 1795996800,
    "missing": 0,
    "name": "Pokemon TCG 30th Celebration - Ditto Premium Collection",
-   "price": 124.99,
+   "price": 99.0,
    "shop": "Game Explorers (via BestPrice)",
    "src": "BestPrice",
    "status": "in_stock"
