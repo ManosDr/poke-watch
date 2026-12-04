@@ -103,6 +103,20 @@ SHOPS = [
         "watch": ["https://thegamebox.gr/product/pokemon-tcg-30th-celebration-ultra-premium-collection-day-or-night/"],
     },
     {
+        # WooCommerce shop with a Pokémon category (3 pages, English and Japanese editions mixed;
+        # Japanese ones are skipped by name). Product links look like /shop/trading-card-games/pokemon/<name>/.
+        # The search address is the standard WooCommerce one (not yet confirmed live).
+        "name": "Epitrapez",
+        "home": "https://epitrapez.io/",
+        "search": "https://epitrapez.io/?s={q}&post_type=product",
+        "product_link": r"/shop/trading-card-games/pokemon/",
+        "extra_pages": [
+            "https://epitrapez.io/product-category/trading-card-games/pokemon/",
+            "https://epitrapez.io/product-category/trading-card-games/pokemon/page/2/",
+            "https://epitrapez.io/product-category/trading-card-games/pokemon/page/3/",
+        ],
+    },
+    {
         # Price comparison listing: covers dozens of Greek shops at once (Roll n Trade, Toys24,
         # Gamescom, OtakuStore, Toys4u, PerfecToys...). The price cap decides what's "retail".
         # Sorted cheapest first; its data can lag the shops by an hour or so.
@@ -115,10 +129,12 @@ SHOPS = [
     },
 ]
 
-QUERIES = ["30th celebration", "30th anniversary"]
+QUERIES = ["30th celebration", "30th anniversary", "paldea evolved"]
 
-# Other product names to watch as well, e.g. ["pokemon day 2026", "first partner illustration"]
-EXTRA_PRODUCTS: list[str] = []
+# Other product names to watch as well, e.g. ["pokemon day 2026", "first partner illustration"].
+# Paldea Evolved (Scarlet & Violet, 2023) is out of print; sealed boxes now sell for 4x retail abroad,
+# so a Greek shop still holding stock at a normal price is worth a ping. The same price caps apply.
+EXTRA_PRODUCTS: list[str] = ["paldea evolved"]
 
 # Highest price (EUR) that still counts as retail, per product type. First match wins.
 # Retail prices on 7 Nov 2026, from Public's own 30th Celebration pages: ETB 89.90,
@@ -129,6 +145,9 @@ EXTRA_PRODUCTS: list[str] = []
 PRICE_CAPS = [
     (r"ultra[\s-]*premium|\bupc\b",            "Ultra-Premium Collection", 320),  # Public 299
     (r"elite\s*trainer|\betb\b",               "Elite Trainer Box",         95),  # Public 89.90, Kaissa 90
+    (r"booster\s*box",                         "Booster Box (36 packs)",   165),  # Paldea Evolved: US RRP $144
+    (r"build\s*(?:&|and)\s*battle\s*stadium",  "Build & Battle Stadium",    55),  # Paldea Evolved: US RRP $40
+    (r"build\s*(?:&|and)\s*battle",             "Build & Battle Box",        35),  # Paldea Evolved: US RRP $23
     (r"booster\s*bundle|\bbundle\b",           "Booster Bundle",            50),  # Public 44.90
     (r"binder",                                "Binder Collection",         75),  # Public 69.90
     (r"figure",                                "Figure Collection",         55),  # Kaissa 50
@@ -144,6 +163,16 @@ PRICE_CAPS = [
     (r"booster|φακελακ|\bpack\b",              "Booster Pack",               9),  # estimate (normal packs 5.99)
 ]
 DEFAULT_CAP = 60
+
+# Older sets get their own caps: shops still holding them price them above the original launch
+# price, and the 30th's caps (set from today's retail prices) would be too tight. These are estimates
+# (the original Greek launch price plus today's higher retail), so edit them if they feel off. A product
+# type that isn't listed for a set falls back to PRICE_CAPS above.
+SET_CAPS = {
+    "paldea evolved": {"Elite Trainer Box": 110, "Booster Box (36 packs)": 190, "Booster Bundle": 55,
+                       "Build & Battle Box": 40, "Build & Battle Stadium": 60, "Blister pack": 25,
+                       "Booster Pack": 10},
+}
 
 # English cards only: product names in other languages (or saying they're Japanese, Chinese...)
 # are skipped, and so are pages that say their language is one of these.
@@ -501,13 +530,18 @@ def send_alerts(alerts: list) -> list:
         lines.append(f"...and {len(groups) - 15} more")
     firsts = [items[0] for items in groups.values()]
     actions = [{"action": "view", "label": f"{i['kind'][:16]} {money(i['price'])}", "url": i["url"]} for i in firsts[:3]]
-    sent = notify(f"{len(alerts)} Pokémon 30th items at retail price", "\n".join(lines), firsts[0]["url"],
+    sets = {set_name(a) for a in alerts}
+    sent = notify(f"{len(alerts)} Pokémon {'30th ' if sets == {'30th'} else ''}items at retail price", "\n".join(lines), firsts[0]["url"],
                   priority=5, tags=["rotating_light"], actions=actions, telegram_text="\n".join(tg_lines))
     return [] if sent else list(alerts)
 
 
+def set_name(item: dict) -> str:
+    return "Paldea Evolved" if "paldea evolved" in norm(f"{item.get('name')} {item.get('url')}") else "30th"
+
+
 def send_new_listing(item: dict) -> None:
-    notify(f"New 30th listing at {item['shop']}",
+    notify(f"New {set_name(item)} listing at {item['shop']}",
            f"{item['name']}\n{STATUS_TEXT[item['status']]}, {money(item['price'])}",
            item["url"], priority=2, tags=["eyes"])
 
@@ -880,8 +914,11 @@ def judge(item: dict, shop: dict) -> dict:
     n = norm(item["name"])
     context = norm(urllib.parse.unquote(" ".join(t for t in (item["name"], item["url"], item.get("label")) if t)))
     item["kind"], item["cap"] = classify(n)
+    for set_key, caps in SET_CAPS.items():
+        if set_key in context and item["kind"] in caps:
+            item["cap"] = caps[item["kind"]]
     if not mentions_30th(item["name"], item["url"], item.get("label")):
-        item["skip"] = "not a 30th product"
+        item["skip"] = "not a product we watch for"
     elif NOT_ENGLISH_RE.search(n) or not_english(item.get("language")):
         item["skip"] = "not English" + (f" (page says {item['language']})" if not_english(item.get("language")) else "")
     elif SKIP_RE.search(n):

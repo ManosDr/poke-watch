@@ -9,7 +9,8 @@ What it watches:
 - **Public**: its search, plus its 11 own 30th Celebration product pages opened directly on every run,
   because Public's search hides sold-out products (that's how the €89.90 ETB would slip past)
 - **Kaissa** (the Greek Pokémon TCG distributor), **Nerdom**, **efantasy**, **iConnect** and
-  **Moustakas Toys**, directly on their own sites
+  **Moustakas Toys**, **The Game Box** and **Epitrapez**, directly on their own sites
+  (the last two are checked from GitHub only)
 - **BestPrice**, which lists offers from dozens of Greek shops at once (Roll n Trade, Toys24, Toys4u,
   PerfecToys, Gamescom, OtakuStore and many more), so any shop selling at retail gets caught
 
@@ -163,3 +164,12 @@ Everything is in the SETTINGS block at the top of `poke_watch.py`:
 - **Poke watch: Public check failing**: 6 failed runs in a row (blocked, or the site changed)
 
 Once an hour and a handful of pages per shop is polite. Don't run it every minute; shops block that.
+
+## Paldea Evolved
+
+Besides the 30th Celebration, it also watches **Paldea Evolved** (English, sealed: ETB, Booster Bundle, Booster Box,
+Build & Battle, blisters and packs). The set is out of print and sells for about 4x retail abroad, so a Greek shop
+still listing it at a normal price is worth a ping. Older sets have their own caps in `SET_CAPS` (estimates:
+Paldea Evolved ETB 110, Booster Box 190, Booster Bundle 55, Build & Battle Box 40, Stadium 60), because shops
+holding old stock price it above the original launch price. To watch another set, add its name to `EXTRA_PRODUCTS`
+and `QUERIES` at the top of `poke_watch.py`, and give it a `SET_CAPS` entry.
