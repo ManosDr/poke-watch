@@ -18,6 +18,7 @@ Secrets come from environment variables or a poke_watch.env file next to this sc
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import random
@@ -187,10 +188,16 @@ _OLD = {"Elite Trainer Box": 110, "Booster Box (36 packs)": 190, "Booster Bundle
         "Build & Battle Stadium": 60, "Blister pack": 25, "Booster Pack": 10}
 _RECENT = {"Elite Trainer Box": 100, "Booster Box (36 packs)": 180, "Booster Bundle": 55, "Blister pack": 25,
            "Booster Pack": 10}
+# For the extra sets only the valuable products matter: single packs, blisters and unrecognised
+# product types would just be noise, so they are never alerted on.
+SET_SKIP_KINDS = {"Booster Pack", "Blister pack", "Other"}
+SET_KEEP_KINDS = {"Prismatic Evolutions": {"Booster Pack"}}   # its packs are sought after: alert up to 8 euro
 SET_CAPS = {
-    "Paldea Evolved": _OLD, "151": _OLD, "Evolving Skies": _OLD,
+    "Paldea Evolved": _OLD, "Evolving Skies": _OLD,
+    "151": {**_OLD, "Ultra-Premium Collection": 160},
     "Destined Rivals": {**_RECENT, "Elite Trainer Box": 95, "Booster Box (36 packs)": 175},
-    "Prismatic Evolutions": _RECENT, "Ascended Heroes": _RECENT,
+    "Prismatic Evolutions": {**_RECENT, "Premium Collection": 150, "Booster Pack": 8},
+    "Ascended Heroes": _RECENT,
     "Phantasmal Flames": {**_RECENT, "Elite Trainer Box": 95, "Booster Box (36 packs)": 175},
 }
 
@@ -210,6 +217,7 @@ SKIP_NAMES = (r"\bcase\b|κιβωτιο|(?:booster|mini\s*tin|tin)s?\s*display|d
               r"\b\d{1,3}/\d{2,3}\b|single card|near mint|(?:lightly|moderately|heavily) played|\bpsa\s?\d|"
               r"\bcgc\b|\bbgs\b|graded|(?:illustration|hyper|secret|ultra|double|art) rare|full art|reverse holo|"
               r"\bmagic\b|\bmtg\b|yu-?gi-?oh|lorcana|one piece|digimon|dragon ?ball|flesh (?:and|&) blood|"
+              r"ultra\s*pro|αλμπουμ|\balbum\b|σακουλακ|accessory|pouch|toploader|deck\s*box|playmat|\bsleeves\b|"
               r"battle\s*decks?|vanguard|wei(?:ss|ß)|union arena|star wars|gundam|battle spirits|riftbound|metazoo")
 
 ALERT_ON = {"in_stock", "preorder"}  # drop "preorder" if you only want things that ship now; add
@@ -248,7 +256,7 @@ BLOCKED_HOSTS = (
 
 def norm(text) -> str:
     """Lowercase, drop accents and squash spaces, so 'Χρόνια' and 'χρονια' compare equal."""
-    text = unicodedata.normalize("NFKD", str(text or ""))
+    text = unicodedata.normalize("NFKD", html.unescape(html.unescape(str(text or ""))))  # some shops double-encode "&amp;amp;"
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     return re.sub(r"\s+", " ", text.replace("°", "o")).lower().strip()
 
@@ -941,7 +949,9 @@ def judge(item: dict, shop: dict) -> dict:
     n = norm(item["name"])
     context = norm(urllib.parse.unquote(" ".join(t for t in (item["name"], item["url"], item.get("label")) if t)))
     item["kind"], item["cap"] = classify(n)
-    set_caps = SET_CAPS.get(set_of(context), {})
+    item["name"] = html.unescape(html.unescape(item["name"] or ""))
+    other_set = set_of(context)
+    set_caps = SET_CAPS.get(other_set, {})
     if item["kind"] in set_caps:
         item["cap"] = set_caps[item["kind"]]
     if not mentions_30th(item["name"], item["url"], item.get("label")):
@@ -950,6 +960,8 @@ def judge(item: dict, shop: dict) -> dict:
         item["skip"] = "not English" + (f" (page says {item['language']})" if not_english(item.get("language")) else "")
     elif SKIP_RE.search(n):
         item["skip"] = "single card, case, display, Pokémon Center item or another card game"
+    elif other_set and item["kind"] in SET_SKIP_KINDS - SET_KEEP_KINDS.get(other_set, set()):
+        item["skip"] = "single pack, blister or unrecognised product (only the bigger boxes are watched for this set)"
     elif not TCG_HINT.search(n):
         item["skip"] = "not a sealed card product"
     elif not (POKEMON_RE.search(context) or CELEBRATION_RE.search(context)):

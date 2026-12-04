@@ -172,6 +172,8 @@ Booster Box, Build & Battle, blisters, packs): **Paldea Evolved, Destined Rivals
 Prismatic Evolutions, Ascended Heroes and Phantasmal Flames**. Abroad these sell for roughly 2x to 10x retail, so
 a Greek shop still listing one at a normal price is worth a ping. Chaos Rising and Pitch Black are left out on purpose.
 
+For these extra sets it only alerts on the bigger products: single packs, blisters, accessories (albums, pouches, sleeves) and loose-card bags are ignored, except Prismatic Evolutions packs, which alert up to 8 euro.
+
 Older sets have their own caps in `SET_CAPS` (estimates, not shop prices; edit them if they feel off). The ETB cap is
 110 for Paldea Evolved, 151 and Evolving Skies, 100 for Prismatic Evolutions and Ascended Heroes, and 95 for Destined
 Rivals and Phantasmal Flames; Booster Box 175 to 190, Booster Bundle 55. They are above the 30th's caps because shops
