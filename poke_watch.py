@@ -129,12 +129,27 @@ SHOPS = [
     },
 ]
 
-QUERIES = ["30th celebration", "30th anniversary", "paldea evolved"]
+QUERIES = ["30th celebration", "30th anniversary", "paldea evolved", "destined rivals", "pokemon 151",
+           "evolving skies", "prismatic evolutions", "ascended heroes", "phantasmal flames"]
 
-# Other product names to watch as well, e.g. ["pokemon day 2026", "first partner illustration"].
-# Paldea Evolved (Scarlet & Violet, 2023) is out of print; sealed boxes now sell for 4x retail abroad,
-# so a Greek shop still holding stock at a normal price is worth a ping. The same price caps apply.
-EXTRA_PRODUCTS: list[str] = ["paldea evolved"]
+# Older and special sets to watch next to the 30th. Each is a regex over the lowercase product name or
+# address (hyphens count as spaces). These sets sell for 2x to 10x retail abroad, so a Greek shop still
+# listing one at a normal price is worth a ping. Add a set here, add a search to QUERIES above and, if
+# its price differs from the normal caps, a line in SET_CAPS below.
+_SEP = r"[\s\-_]+"
+WATCHED_SETS = {
+    "Paldea Evolved": rf"paldea{_SEP}evolved",
+    "Destined Rivals": rf"destined{_SEP}rivals",
+    "151": (rf"(?:scarlet{_SEP}(?:(?:&|and){_SEP})?violet|\bsv{_SEP}?3\.?5|pokemon(?:{_SEP}tcg)?){_SEP}?[:\-]?{_SEP}?151(?![\d/])"
+            rf"|(?<![\d/])151{_SEP}(?:elite|booster|etb|ultra|binder|poster|collection|bundle|mini|blister|tin|trainer|premium)"),
+    "Evolving Skies": rf"evolving{_SEP}skies",
+    "Prismatic Evolutions": rf"prismatic{_SEP}evolutions",
+    "Ascended Heroes": rf"ascended{_SEP}heroes",
+    "Phantasmal Flames": rf"phantasmal{_SEP}flames",
+}
+
+# Any other product names to watch as well, e.g. ["pokemon day 2026", "first partner illustration"]
+EXTRA_PRODUCTS: list[str] = []
 
 # Highest price (EUR) that still counts as retail, per product type. First match wins.
 # Retail prices on 7 Nov 2026, from Public's own 30th Celebration pages: ETB 89.90,
@@ -168,10 +183,15 @@ DEFAULT_CAP = 60
 # price, and the 30th's caps (set from today's retail prices) would be too tight. These are estimates
 # (the original Greek launch price plus today's higher retail), so edit them if they feel off. A product
 # type that isn't listed for a set falls back to PRICE_CAPS above.
+_OLD = {"Elite Trainer Box": 110, "Booster Box (36 packs)": 190, "Booster Bundle": 55, "Build & Battle Box": 40,
+        "Build & Battle Stadium": 60, "Blister pack": 25, "Booster Pack": 10}
+_RECENT = {"Elite Trainer Box": 100, "Booster Box (36 packs)": 180, "Booster Bundle": 55, "Blister pack": 25,
+           "Booster Pack": 10}
 SET_CAPS = {
-    "paldea evolved": {"Elite Trainer Box": 110, "Booster Box (36 packs)": 190, "Booster Bundle": 55,
-                       "Build & Battle Box": 40, "Build & Battle Stadium": 60, "Blister pack": 25,
-                       "Booster Pack": 10},
+    "Paldea Evolved": _OLD, "151": _OLD, "Evolving Skies": _OLD,
+    "Destined Rivals": {**_RECENT, "Elite Trainer Box": 95, "Booster Box (36 packs)": 175},
+    "Prismatic Evolutions": _RECENT, "Ascended Heroes": _RECENT,
+    "Phantasmal Flames": {**_RECENT, "Elite Trainer Box": 95, "Booster Box (36 packs)": 175},
 }
 
 # English cards only: product names in other languages (or saying they're Japanese, Chinese...)
@@ -199,7 +219,7 @@ NOTIFY_NEW_LISTINGS = True           # quiet ping when a shop lists a new 30th p
 REMIND_HOURS = 0                     # 0 = one alert per restock; 6 = remind every 6h while in stock
 MAX_SEPARATE_ALERTS = 3              # more than this in one run: one summary push instead
 HEALTH_ALERT_AFTER = 6               # failed runs in a row before a "shop check failing" ping
-MAX_PRODUCTS_PER_SHOP = 25
+MAX_PRODUCTS_PER_SHOP = 45
 PAUSE = (0.8, 2.0)                   # seconds to wait between page loads (be polite)
 
 # ============================ END OF SETTINGS ============================
@@ -235,7 +255,8 @@ def norm(text) -> str:
 
 # English names plus the Greek ways shops describe them ("30 Χρόνια", "30ής Επετείου")
 _30TH = r"30\s*(?:th|o|ο|ης|η|ου)?[\s:.\-_]*(?:celebration|anniversary|anniv\b|χρονια|επετει)"
-PRODUCT_RE = re.compile("|".join([_30TH] + [re.escape(norm(p)) for p in EXTRA_PRODUCTS]))
+PRODUCT_RE = re.compile("|".join([_30TH] + list(WATCHED_SETS.values()) + [re.escape(norm(p)) for p in EXTRA_PRODUCTS]))
+SET_RES = {name: re.compile(rx) for name, rx in WATCHED_SETS.items()}
 CELEBRATION_RE = re.compile(r"30\s*(?:th)?[\s:.\-_]*celebration")  # the set's own name: always Pokémon
 POKEMON_RE = re.compile(r"poke?mon|ποκεμον")                         # Public's URLs drop the é: "pokmon"
 NOT_ENGLISH_RE = re.compile(NOT_ENGLISH)
@@ -536,8 +557,14 @@ def send_alerts(alerts: list) -> list:
     return [] if sent else list(alerts)
 
 
+def set_of(text: str):
+    """Which watched set (other than the 30th) a product name or address belongs to, if any."""
+    text = norm(urllib.parse.unquote(text or ""))
+    return next((name for name, rx in SET_RES.items() if rx.search(text)), None)
+
+
 def set_name(item: dict) -> str:
-    return "Paldea Evolved" if "paldea evolved" in norm(f"{item.get('name')} {item.get('url')}") else "30th"
+    return set_of(f"{item.get('name')} {item.get('url')}") or "30th"
 
 
 def send_new_listing(item: dict) -> None:
@@ -914,9 +941,9 @@ def judge(item: dict, shop: dict) -> dict:
     n = norm(item["name"])
     context = norm(urllib.parse.unquote(" ".join(t for t in (item["name"], item["url"], item.get("label")) if t)))
     item["kind"], item["cap"] = classify(n)
-    for set_key, caps in SET_CAPS.items():
-        if set_key in context and item["kind"] in caps:
-            item["cap"] = caps[item["kind"]]
+    set_caps = SET_CAPS.get(set_of(context), {})
+    if item["kind"] in set_caps:
+        item["cap"] = set_caps[item["kind"]]
     if not mentions_30th(item["name"], item["url"], item.get("label")):
         item["skip"] = "not a product we watch for"
     elif NOT_ENGLISH_RE.search(n) or not_english(item.get("language")):

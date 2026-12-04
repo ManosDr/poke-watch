@@ -165,11 +165,15 @@ Everything is in the SETTINGS block at the top of `poke_watch.py`:
 
 Once an hour and a handful of pages per shop is polite. Don't run it every minute; shops block that.
 
-## Paldea Evolved
+## Other sets it watches
 
-Besides the 30th Celebration, it also watches **Paldea Evolved** (English, sealed: ETB, Booster Bundle, Booster Box,
-Build & Battle, blisters and packs). The set is out of print and sells for about 4x retail abroad, so a Greek shop
-still listing it at a normal price is worth a ping. Older sets have their own caps in `SET_CAPS` (estimates:
-Paldea Evolved ETB 110, Booster Box 190, Booster Bundle 55, Build & Battle Box 40, Stadium 60), because shops
-holding old stock price it above the original launch price. To watch another set, add its name to `EXTRA_PRODUCTS`
-and `QUERIES` at the top of `poke_watch.py`, and give it a `SET_CAPS` entry.
+Besides the 30th Celebration it watches six older or special sets, English and sealed only (ETB, Booster Bundle,
+Booster Box, Build & Battle, blisters, packs): **Paldea Evolved, Destined Rivals, 151, Evolving Skies,
+Prismatic Evolutions, Ascended Heroes and Phantasmal Flames**. Abroad these sell for roughly 2x to 10x retail, so
+a Greek shop still listing one at a normal price is worth a ping. Chaos Rising and Pitch Black are left out on purpose.
+
+Older sets have their own caps in `SET_CAPS` (estimates, not shop prices; edit them if they feel off). The ETB cap is
+110 for Paldea Evolved, 151 and Evolving Skies, 100 for Prismatic Evolutions and Ascended Heroes, and 95 for Destined
+Rivals and Phantasmal Flames; Booster Box 175 to 190, Booster Bundle 55. They are above the 30th's caps because shops
+holding old stock price it above the original launch price. To watch another set, add it to `WATCHED_SETS` and
+`QUERIES` at the top of `poke_watch.py`, and give it a `SET_CAPS` entry if its prices differ.
