@@ -541,6 +541,17 @@
    "src": "iConnect",
    "status": "in_stock"
   },
+  "https://iconnectstore.gr/pok%C3%A9mon-tcg-mega-evolution-phantasmal-flames-elite-trainer-box-19593": {
+   "alerted": false,
+   "first_seen": 1796493588,
+   "last_seen": 1796428800,
+   "missing": 0,
+   "name": "Pokémon TCG: Mega Evolution Phantasmal Flames – Elite Trainer Box",
+   "price": 149.9,
+   "shop": "iConnect",
+   "src": "iConnect",
+   "status": "in_stock"
+  },
   "https://iconnectstore.gr/pok%C3%A9mon-tcg-scarlet-amp-violet-prismatic-evolutions-1-booster-pack-16863": {
    "alerted": false,
    "first_seen": 1796421095,
@@ -682,7 +693,7 @@
    "price": 99.99,
    "shop": "The Game Box",
    "src": "The Game Box",
-   "status": "in_stock"
+   "status": "out_of_stock"
   },
   "https://www.bestprice.gr/to/147925141/151-booster-pack-pokemon.html?qo=pokemon+151&from=cat": {
    "alerted": false,
@@ -721,7 +732,7 @@
    "alerted": false,
    "first_seen": 1796421095,
    "last_seen": 1796428800,
-   "missing": 0,
+   "missing": 1,
    "name": "Pokemon TCG Scarlet & Violet 10 Destined Rivals Elite Trainer Box",
    "price": 99.99,
    "shop": "Thegamebox (via BestPrice)",
@@ -3254,7 +3265,7 @@
    "alerted": false,
    "first_seen": 1795573740,
    "last_seen": 1796428800,
-   "missing": 1,
+   "missing": 2,
    "name": "Pokemon - 30th Celebration - Ex Box: Greninja ex Collection (POK10463-114)",
    "price": 85.66,
    "shop": "Techbox (via BestPrice)",
