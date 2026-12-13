@@ -536,7 +536,7 @@ def send_alert(item: dict) -> bool:
     title = f"{STATUS_TEXT[item['status']].capitalize()}: {item['kind']} at {item['shop']}"
     price = money(item["price"]) if item["price"] is not None else "price not shown"
     message = f"{item['name']}\n{price} (your cap €{item['cap']})"
-    return notify(title, message, item["url"], priority=5 if item["status"] == "in_stock" else 4,
+    return notify(title, message, item["url"], priority=3,
                   tags=["rotating_light"])
 
 
@@ -561,7 +561,7 @@ def send_alerts(alerts: list) -> list:
     actions = [{"action": "view", "label": f"{i['kind'][:16]} {money(i['price'])}", "url": i["url"]} for i in firsts[:3]]
     sets = {set_name(a) for a in alerts}
     sent = notify(f"{len(alerts)} Pokémon {'30th ' if sets == {'30th'} else ''}items at retail price", "\n".join(lines), firsts[0]["url"],
-                  priority=5, tags=["rotating_light"], actions=actions, telegram_text="\n".join(tg_lines))
+                  priority=3, tags=["rotating_light"], actions=actions, telegram_text="\n".join(tg_lines))
     return [] if sent else list(alerts)
 
 
