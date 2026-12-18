@@ -4170,12 +4170,12 @@
    "status": "in_stock"
   },
   "https://www.bestprice.gr/to/233689960/pokemon-30th-celebration-tech-sticker-collection-exeggutor.html?qo=30th+celebration&from=cat": {
-   "alerted": true,
+   "alerted": false,
    "alerted_at": 1797601951,
    "alerted_price": 27.9,
    "first_seen": 1797601951,
    "last_seen": 1797552000,
-   "missing": 1,
+   "missing": 2,
    "name": "Pokemon 30th Celebration Tech Sticker Collection (EN) Exeggutor",
    "price": 27.9,
    "shop": "boomy (via BestPrice)",
