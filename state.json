@@ -1105,6 +1105,19 @@
    "src": "BestPrice",
    "status": "in_stock"
   },
+  "https://www.bestprice.gr/to/208499397/pokemon-ascended-heroes-mini-tin.html?qo=ascended+heroes&from=cat": {
+   "alerted": true,
+   "alerted_at": 1797666931,
+   "alerted_price": 15.99,
+   "first_seen": 1797666931,
+   "last_seen": 1797638400,
+   "missing": 0,
+   "name": "Pokemon Ascended Heroes Mini Tin (POK103181)",
+   "price": 15.99,
+   "shop": "Toys24 (via BestPrice)",
+   "src": "BestPrice",
+   "status": "in_stock"
+  },
   "https://www.bestprice.gr/to/209574097/pokemon-tcg-mega-evolution-ascended-heroes-poster-collection-mega-lucario.html?qo=ascended+heroes&from=cat": {
    "alerted": false,
    "first_seen": 1796421095,
@@ -2228,7 +2241,7 @@
    "alerted": false,
    "first_seen": 1794652533,
    "last_seen": 1797638400,
-   "missing": 0,
+   "missing": 1,
    "name": "Pokemon TCG 30th Celebration 6 Booster Bundle POK145207",
    "price": 98.99,
    "shop": "CosmoMarket (via BestPrice)",
@@ -4181,6 +4194,19 @@
    "shop": "boomy (via BestPrice)",
    "src": "BestPrice",
    "status": "in_stock"
+  },
+  "https://www.bestprice.gr/to/61460507/pokemon-ascended-heroes-mini-tin.html?qo=ascended+heroes&from=cat": {
+   "alerted": true,
+   "alerted_at": 1797666931,
+   "alerted_price": 15.99,
+   "first_seen": 1797666931,
+   "last_seen": 1797638400,
+   "missing": 0,
+   "name": "Pokemon Ascended Heroes Mini Tin (POK103181)",
+   "price": 15.99,
+   "shop": "Funnybunny (via BestPrice)",
+   "src": "BestPrice",
+   "status": "in_stock"
   }
  },
  "shops": {
@@ -4215,14 +4241,14 @@
    "last_error": "blocked by the site (HTTP 403, page title 'Access Denied')"
   },
   "The Game Box": {
-   "fails": 0,
+   "fails": 1,
+   "last_error": "couldn't find the site's search box (and https://thegamebox.gr/?s=30th%20celebration&post_type=product didn't work)",
    "seeded": true,
    "template": "https://thegamebox.gr/?s={q}&post_type=product",
    "warned": false
   },
   "efantasy": {
-   "fails": 1,
-   "last_error": "blocked by the site (HTTP 429, page title '')",
+   "fails": 0,
    "seeded": true,
    "template": "https://www.efantasy.gr/en/search-results?search={q}",
    "warned": false
