@@ -1030,6 +1030,17 @@
    "alerted": false,
    "first_seen": 1796421095,
    "last_seen": 1797811200,
+   "missing": 1,
+   "name": "Pokemon TCG Mega Evolution Elite Trainer Box Ascended Heroes POK132474",
+   "price": 169.99,
+   "shop": "Gamescom (via BestPrice)",
+   "src": "BestPrice",
+   "status": "in_stock"
+  },
+  "https://www.bestprice.gr/to/207479428/pokemon-tcg-mega-evolution-elite-trainer-box-ascended-heroes-pok132474.html?seq=60&qo=ascended+heroes&from=cat": {
+   "alerted": false,
+   "first_seen": 1797843230,
+   "last_seen": 1797811200,
    "missing": 0,
    "name": "Pokemon TCG Mega Evolution Elite Trainer Box Ascended Heroes POK132474",
    "price": 169.99,
@@ -1258,6 +1269,17 @@
    "name": "Pokemon TCG Mega Evolution Ascended Heroes Mega Feraligatr eX Box (POK131972 Mega Feraligatr)",
    "price": 71.49,
    "shop": "CosmoMarket (via BestPrice)",
+   "src": "BestPrice",
+   "status": "in_stock"
+  },
+  "https://www.bestprice.gr/to/213156914/pokemon-tcg-mega-evolution-ascended-heroes-mega-meganium-ex-box.html?qo=ascended+heroes&from=cat": {
+   "alerted": false,
+   "first_seen": 1797843230,
+   "last_seen": 1797811200,
+   "missing": 0,
+   "name": "Pokemon TCG: Mega Evolution - Ascended Heroes Mega Meganium ex Box",
+   "price": 59.9,
+   "shop": "Buzzer (via BestPrice)",
    "src": "BestPrice",
    "status": "in_stock"
   },
@@ -3503,6 +3525,17 @@
    "src": "BestPrice",
    "status": "in_stock"
   },
+  "https://www.bestprice.gr/to/230463022/pokemon-tcg-mega-evolution-ascended-heroes-mega-emboar-ex-box.html?qo=ascended+heroes&from=cat": {
+   "alerted": false,
+   "first_seen": 1797843230,
+   "last_seen": 1797811200,
+   "missing": 0,
+   "name": "Pokemon TCG: Mega Evolution - Ascended Heroes Mega Emboar ex Box",
+   "price": 124.9,
+   "shop": "Buzzer (via BestPrice)",
+   "src": "BestPrice",
+   "status": "in_stock"
+  },
   "https://www.bestprice.gr/to/230463023/pokemon-tcg-mega-evolution-ascended-heroes-mega-feraligatr-ex-box.html?qo=ascended+heroes&from=cat": {
    "alerted": false,
    "first_seen": 1796421095,
@@ -4068,7 +4101,7 @@
    "alerted": false,
    "first_seen": 1797805717,
    "last_seen": 1797724800,
-   "missing": 1,
+   "missing": 2,
    "name": "30th Celebration Greninja ex Tin",
    "price": 45.0,
    "shop": "Kaissa Amarousiou (via BestPrice)",
@@ -4164,7 +4197,7 @@
    "last_seen": 1797811200,
    "missing": 0,
    "name": "Pokemon TCG 30th Celebration Mini Tin (1 Τεμάχιο / Τυχαία Επιλογή)",
-   "price": 25.99,
+   "price": 25.9,
    "shop": "Buzzer (via BestPrice)",
    "src": "BestPrice",
    "status": "in_stock"
@@ -4321,6 +4354,17 @@
   "https://www.bestprice.gr/to/233900698/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box.html?qo=ascended+heroes&from=cat": {
    "alerted": false,
    "first_seen": 1797728271,
+   "last_seen": 1797811200,
+   "missing": 1,
+   "name": "Pokemon TCG - Mega Evolution: Ascended Heroes Elite Trainer Box",
+   "price": 179.98,
+   "shop": "Crystal Lotus (via BestPrice)",
+   "src": "BestPrice",
+   "status": "in_stock"
+  },
+  "https://www.bestprice.gr/to/233900698/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box.html?seq=60&qo=ascended+heroes&from=cat": {
+   "alerted": false,
+   "first_seen": 1797843230,
    "last_seen": 1797811200,
    "missing": 0,
    "name": "Pokemon TCG - Mega Evolution: Ascended Heroes Elite Trainer Box",
