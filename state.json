@@ -4445,7 +4445,7 @@
    "alerted": false,
    "first_seen": 1798194700,
    "last_seen": 1798156800,
-   "missing": 0,
+   "missing": 1,
    "name": "Pokemon TCG - 30th Celebration 2-Pack Blister",
    "price": 44.99,
    "shop": "Crystal Lotus (via BestPrice)",
@@ -4758,12 +4758,12 @@
    "status": "in_stock"
   },
   "https://www.bestprice.gr/to/233689959/pokemon-30th-celebration-tech-sticker-collection-lucario.html?qo=30th+celebration&from=cat": {
-   "alerted": true,
+   "alerted": false,
    "alerted_at": 1797976671,
    "alerted_price": 27.9,
    "first_seen": 1797525294,
    "last_seen": 1798156800,
-   "missing": 1,
+   "missing": 2,
    "name": "Pokemon 30th Celebration Tech Sticker Collection (EN) Lucario",
    "price": 27.9,
    "shop": "boomy (via BestPrice)",
