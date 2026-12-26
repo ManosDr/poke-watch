@@ -4444,8 +4444,8 @@
   "https://www.bestprice.gr/to/232765393/pokemon-tcg-30th-celebration-2-pack-blister.html?seq=60&qo=30th+celebration&from=cat": {
    "alerted": false,
    "first_seen": 1798194700,
-   "last_seen": 1798156800,
-   "missing": 2,
+   "last_seen": 1798243200,
+   "missing": 0,
    "name": "Pokemon TCG - 30th Celebration 2-Pack Blister",
    "price": 44.99,
    "shop": "Crystal Lotus (via BestPrice)",
@@ -5167,7 +5167,7 @@
    "last_error": "blocked by the site (HTTP 403, page title 'Access Denied')"
   },
   "The Game Box": {
-   "fails": 1,
+   "fails": 2,
    "last_error": "couldn't find the site's search box (and https://thegamebox.gr/?s=30th%20celebration&post_type=product didn't work)",
    "seeded": true,
    "template": "https://thegamebox.gr/?s={q}&post_type=product",
